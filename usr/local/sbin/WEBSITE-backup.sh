@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
+# Prevent concurrent maintenance operations
+LOCKFILE="/run/lock/website-maintenance.lock"
+
+exec 9>"$LOCKFILE"
+
+if ! flock -w 300 9; then
+    echo "ERROR: Another maintenance operation is running." >&2
+    exit 1
+fi
+
 umask 077
 
 PROJECT="/opt/archived-wordpress"
