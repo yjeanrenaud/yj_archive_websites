@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Prevent concurrent maintenance operations
-LOCKFILE="/run/lock/website-maintenance.lock"
+LOCKFILE="/run/lock/WEBSITE-maintenance.lock"
 
 exec 9>"$LOCKFILE"
 
