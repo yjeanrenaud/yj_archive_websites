@@ -1,0 +1,5 @@
+html/
+.git/
+backups/
+*.tar.gz
+*.partial
