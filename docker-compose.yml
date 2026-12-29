@@ -2,7 +2,7 @@ services:
   archive:
     build: .
     image: httpd:2.4-alpine
-    container_name: WEBSITE-archived-20261205
+    container_name: WEBSITE-archived
     ports:
       - "127.0.0.1:8080:80"
     volumes:
@@ -11,7 +11,7 @@ services:
 
   caddy:
     image: caddy:2-alpine
-    container_name: acrhived-caddy
+    container_name: WEBSITE-caddy
     network_mode: host
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
