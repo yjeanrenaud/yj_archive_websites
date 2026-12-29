@@ -17,21 +17,43 @@ BACKUP="WEBSITE-caddy:rollback"
 REJECTED="WEBSITE-caddy:rejected"
 
 check_website() {
-    local host code
+    local host code response
 
     for host in WEBSITE.COM www.WEBSITE.COM; do
+
+        # Check homepage availability
         code=$(curl --silent --show-error \
             --noproxy '*' \
+            --connect-timeout 3 \
             --max-time 8 \
             --resolve "${host}:443:127.0.0.1" \
             --output /dev/null \
             --write-out '%{http_code}' \
             "https://${host}/") || return 1
 
-        [[ "$code" == "200" ]] || return 1
-    done
-}
+        if [[ "$code" != "200" ]]; then
+            echo "Homepage check failed: $host ($code)" >&2
+            return 1
+        fi
 
+        # Verify static file delivery and content
+        response=$(curl --silent --show-error \
+            --noproxy '*' \
+            --connect-timeout 3 \
+            --max-time 8 \
+            --resolve "${host}:443:127.0.0.1" \
+            --write-out '%{http_code}' \
+            "https://${host}/health.txt") || return 1
+
+        if [[ "$response" != $'archive-ok\n200' ]]; then
+            echo "Health check failed: $host" >&2
+            return 1
+        fi
+
+    done
+
+    return 0
+}
 wait_ready() {
     for ((i=0; i<12; i++)); do
         if check_website; then
