@@ -1,0 +1,5 @@
+FROM httpd:2.4-alpine
+
+# Disable directory listing
+RUN sed -i 's/Options Indexes FollowSymLinks/Options FollowSymLinks/' \
+    /usr/local/apache2/conf/httpd.conf

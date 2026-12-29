@@ -1,0 +1,8 @@
+[Unit]
+Description=WEBSITE Docker Cleanup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker image prune -f --filter "until=168h"

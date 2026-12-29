@@ -1,0 +1,26 @@
+services:
+  archive:
+    build: .
+    image: httpd:2.4-alpine
+    container_name: WEBSITE-archived-20261205
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./html:/usr/local/apache2/htdocs:ro
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: acrhived-caddy
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      - archive
+
+volumes:
+  caddy_data:
+  caddy_config:
