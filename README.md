@@ -4,7 +4,7 @@ This is a docu for me, maybe helpful for others, too
 ## Motivation and Features 
 I needed to archive a [WordPress](https://www.wordpress.org) website.
 Therefore, I use a VM with Ubuntu (Noble Numbat, 24.04.5 LTS) but any other systemd-employing linux flavour will likely do the trick.
-The website is running purely on html, css and js. It is a really static, so we don't need a DB server or anything fancy that might open up additional attack vectors, too. The website is residing in `opt/WEBSITE/html` and mounted read-only to two dockers stacked running [Apache2](https://httpd.apache.org/) and [caddy server](https://github.com/caddyserver/caddy). By this, we do have TLS via [Let's Encrypt](https://letsencrypt.org/) and we expose only port 80 and 443. Caddy deploys Automatic HTTPS (via Let's Encrypt) as default when we do not specify our domain names explicitly with `http://`. BY this, there is nothing I needed to take care of.
+The website is running purely on html, css and js. It is a really static, so we don't need a DB server or anything fancy that might open up additional attack vectors, too. The website is residing in `opt/WEBSITE/html` and mounted read-only to two dockers stacked running [Apache2](https://httpd.apache.org/) and [caddy server](https://github.com/caddyserver/caddy) as reverse proxy. By this, we do have TLS via [Let's Encrypt](https://letsencrypt.org/) and we expose only port 80 and 443. Caddy deploys Automatic HTTPS (via Let's Encrypt) as default when we do not specify our domain names explicitly with `http://`. BY this, there is nothing I needed to take care of.
 The scripts are set up to check daily for updates, verify the new docker images to be running (using a simple curl) and if not, recover the old image.
 unattended updates for the machine hosting the dockers are enabled, too. Hence, I don't need to do anything manually despite checking the logs frequently.
 
@@ -18,8 +18,9 @@ unattended updates for the machine hosting the dockers are enabled, too. Hence, 
 3. run it from your local folder, use F12 to check for dependencies, e.g. in `/wp-content/plugins/plugin-name/assets/js` etc, and copy them over, too. Do so until you get no errors anymore
 4. sudo mkdir -p `/opt/WEBSITE/html`
 5. copy the website to `/opt/WEBSITE/html`
-6. adapt and deploy [docker-compose.yml](docker-compose.yml) to `/opt/website`, also [Caddyfile](Caddyfile) and [Dockerfile.txt](Dockerfile.txt)
-7. if not already set up, install Docker, curl and unattended-upgrades (for Debian and Ubuntu)
+6. copy [/opt/WEBSITE/health.txt](/opt/WEBSITE/health.txt) to `/opt/WEBSITE`.
+7. adapt and deploy [docker-compose.yml](docker-compose.yml) to `/opt/website`, also [Caddyfile](Caddyfile) and [Dockerfile.txt](Dockerfile.txt)
+8. if not already set up, install Docker, curl and unattended-upgrades (for Debian and Ubuntu)
 ```
 apt update
 apt install -y \
